@@ -286,10 +286,14 @@ button { font-family: inherit; }
 .guide-cta { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 800; color: var(--gold-deep); }
 .guide-note { margin-top: 8px; font-size: 12px; color: var(--ink-3); }
 .guide-price { font-size: 14px; font-weight: 800; color: var(--peach-ink); margin-left: 8px; }
-.slot-ad .coupang-card { display: block; text-decoration: none; background: #FFFDF7; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
-.ad-badge { font-size: 11px; font-weight: 700; color: var(--ink-3); }
-.coupang-card strong { display: block; margin-top: 3px; font-size: 14.5px; }
-.coupang-card span.c-cta { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--gold-deep); }
+.slot-ad .coupang-card { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; text-decoration: none; background: #FFFDF7; border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; }
+.coupang-main { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; flex: 1 1 300px; min-width: 0; }
+.coupang-main .c-desc { flex-basis: 100%; font-size: 12.5px; color: var(--ink-2); }
+.coupang-side { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-left: auto; }
+.ad-badge { font-size: 11.5px; font-weight: 800; letter-spacing: .03em; color: var(--gold-deep); background: rgba(241, 226, 188, .55); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.coupang-card strong { font-size: 14.5px; }
+.coupang-card .c-meta { font-size: 12.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.coupang-card span.c-cta { font-size: 13px; font-weight: 700; color: var(--gold-deep); white-space: nowrap; }
 .ad-disc { margin-top: 6px; font-size: 11px; color: var(--ink-3); }
 
 /* 만세력 기준 */
@@ -354,6 +358,7 @@ button { font-family: inherit; }
   .pillar-ten { font-size: 10.5px; padding: 2px 6px; }
   .time-selects .sel { flex: 1 1 0; }
   .hour-hint { flex: 1 1 100%; text-align: center; }
+  .coupang-side { margin-left: 0; }
 }
 @media (max-width: 360px) {
   .pillars { gap: 4px; }

@@ -56,9 +56,12 @@
   `{ title, url: '', priceLabel: '' }` 슬롯. 2팀에서 크티 URL 10개(묶음/개별)를 받으면
   `enabled: true` + 해당 `items[key].url`만 채우면 **내 일간 카드 1개만** 나타납니다.
   끄고 있을 때는 빈 버튼·준비 중 문구 없이 아무것도 그리지 않습니다.
-- **`coupangMidBanner` / `coupangBanner` — 현재 `enabled: false`, `url: ''`**: 쿠팡 파트너스 링크 발급 전
-  자리만 준비(렌더 자체를 하지 않음). 05:30 이후 4팀이 `subId=webtool` 단축 링크를 발급하면
-  `enabled: true`·`url`·문구를 채웁니다. 링크를 임의로 만들지 않습니다.
+- **`coupangMidBanner` — 현재 `enabled: false`, `url: ''`**: 쿠팡 파트너스 중간 카드 자리(렌더 안 함).
+- **`coupangBanner` — 현재 노출 중**: 1팀(`임영업`) 발급·302 검증 링크(2026-12-24) —
+  양지사 2027 위클리 48 다이어리 (블랙) `https://link.coupang.com/a/jJP5pqyss8?subid=webtool`
+  (`target="_blank" rel="noopener noreferrer sponsored"`). 결과 영역 맨 아래(크티 129332 카드 아래)
+  자연스러운 1줄 기록 소품 카드 + 공식 대가성 문구 `이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.` 로만 표시합니다.
+- 두 쿠팡 슬롯 모두 `subid=webtool`을 포함한 발급 URL을 그대로 사용하며 링크를 임의로 만들지 않습니다.
 
 ## 검증
 
@@ -67,4 +70,4 @@ cd projects/saju-2027 && python3 tests/verify.py
 ```
 
 - 정적 검사 + 만세력 20건 엔진 검사 + UI 흐름(폼 검증·야자시·절입 경계·삼주·카드 PNG·복사·localStorage) +
-  모바일 390/320 가로 스크롤 0·터치 44px+ + 콘솔 에러 0 + 외부 요청 0 + a2hs 시트 검사 → **63/63 통과**
+  모바일 390/320 가로 스크롤 0·터치 44px+ + 콘솔 에러 0 + 외부 요청 0 + a2hs 시트 검사 → **68/68 통과**

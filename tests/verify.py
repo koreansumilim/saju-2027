@@ -105,7 +105,14 @@ check("S14", "JSON-LD FAQ 6문항 = 화면 details 문구 일치", len(ld_qa) ==
 
 # 슬롯 설정
 check("S15", "guide(크티 129332) enabled·rel noopener noreferrer", "enabled: true" in config_js and "url: 'https://ctee.kr/item/store/129332'" in config_js and "rel: 'noopener noreferrer'" in config_js)
-check("S16", "쿠팡 슬롯 2종 enabled:false·url 빈값", config_js.count("coupangMidBanner:") == 1 and config_js.count("coupangBanner:") == 1 and config_js.count("enabled: false") >= 3)
+check("S16", "쿠팡 슬롯: 하단(coupangBanner)만 enabled · 중간은 비활성 · subid=webtool 유지",
+      config_js.count("coupangMidBanner:") == 1 and config_js.count("coupangBanner:") == 1
+      and "url: 'https://link.coupang.com/a/jJP5pqyss8?subid=webtool'" in config_js
+      and "rel: 'noopener noreferrer sponsored'" in config_js
+      and "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." in config_js
+      and re.search(r"coupangMidBanner:\s*\{[^}]*enabled: false", config_js) is not None
+      and re.search(r"coupangBanner:\s*\{[^}]*enabled: true", config_js) is not None,
+      "mid/banner enabled 상태 확인")
 dm_items = re.findall(r"([갑을병정무기경신임계]): \{ title: '[^']+', url: '', priceLabel: '' \}", config_js)
 check("S17", "dayMasterGuides 10일간 items(enabled:false·title·url·priceLabel)", "dayMasterGuides: {" in config_js and len(dm_items) == 10 and "dayMasterGuides" in config_js.split("enabled: false")[0][-40:], len(dm_items))
 check("S18", "본문에 '정미록' 브랜드·'정미년' 표기", "정미록" in index_html and "정미년" in index_html and "丁未" in index_html)
@@ -187,7 +194,15 @@ try:
         # 가이드 슬롯
         g_html = page.inner_html("#guideSlot")
         check("F11", "크티 129332 카드: target=_blank rel=noopener noreferrer", 'href="https://ctee.kr/item/store/129332"' in g_html and 'target="_blank"' in g_html and 'rel="noopener noreferrer"' in g_html and "2027 한 줄 일기" in g_html)
-        check("F12", "쿠팡 슬롯 2종 숨김(렌더 없음)", page.eval_on_selector("#coupangMidSlot", "e=>e.hidden && e.innerHTML===''") and page.eval_on_selector("#coupangSlot", "e=>e.hidden && e.innerHTML===''"))
+        check("F12", "쿠팡 중간 슬롯 숨김 · 하단 기록 소품 카드 노출", page.eval_on_selector("#coupangMidSlot", "e=>e.hidden && e.innerHTML===''") and page.eval_on_selector("#coupangSlot", "e=>!e.hidden && e.dataset.slotState==='active'"))
+        c_html = page.inner_html("#coupangSlot")
+        check("F12b", "쿠팡 하단 카드: subid=webtool 링크·target=_blank·rel noopener noreferrer sponsored",
+              'href="https://link.coupang.com/a/jJP5pqyss8?subid=webtool"' in c_html and 'target="_blank"' in c_html and 'rel="noopener noreferrer sponsored"' in c_html, c_html[:120])
+        check("F12c", "쿠팡 하단 카드: 상품명·참고 가격·상품평·공식 대가성 문구 노출",
+              "양지사 2027 위클리 48 다이어리" in c_html and "7,180원" in c_html and "상품평 221개" in c_html
+              and "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." in page.inner_text("#coupangSlot"))
+        order_ok = page.evaluate("""()=>{const g=document.getElementById('guideSlot'), d=document.getElementById('dayMasterGuideSlot'), c=document.getElementById('coupangSlot'); return !!(g.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING) && !!(d.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) && document.getElementById('result').contains(c);}""")
+        check("F12d", "쿠팡 하단 카드는 결과 영역 안 · 크티 129332 카드 아래", order_ok)
         check("F13", "dayMasterGuides 숨김(빈 버튼·준비 문구 없음)", page.eval_on_selector("#dayMasterGuideSlot", "e=>e.hidden && e.innerHTML===''"))
 
         # dayMasterGuides 켰을 때 내 일간만 표시되는지(설정만 바꿔 검증 후 되돌림)
@@ -268,6 +283,8 @@ try:
             check(f"R-{w}-1", f"{w}px 가로 스크롤 0(첫 화면·결과)", sw <= w and sw_top <= w, f"{sw_top}/{sw}")
             check(f"R-{w}-2", f"{w}px 터치 높이 44px 이상", not small, small)
             check(f"R-{w}-3", f"{w}px 콘솔 에러 0", not merr, merr[:2])
+            cw = mp.evaluate("()=>{const a=document.querySelector('#coupangSlot .coupang-card'); if(!a) return null; const r=a.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.right), window.innerWidth];}")
+            check(f"R-{w}-4", f"{w}px 쿠팡 하단 카드 노출 · 화면 밖 가로 넘침 0", cw is not None and cw[0] > 0 and cw[1] <= cw[2] + 1, cw)
             m.close()
 
         # a2hs (iPhone UA)

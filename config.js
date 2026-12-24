@@ -280,15 +280,20 @@
       url: ''
     },
 
-    /* 쿠팡 파트너스 하단 배너 — 링크 발급 전 비활성 */
+    /* 쿠팡 파트너스 하단 기록 소품 카드 — 결과 영역 하단(크티 129332 아래) 1줄 카드
+       2026-12-24 1팀(임영업) 발급·302 검증 링크. subid=webtool 전체 URL 그대로 유지. */
     coupangBanner: {
-      enabled: false,
-      badge: '쿠팡 파트너스',
-      title: '',
-      description: '',
+      enabled: true,
+      badge: '2027 기록 소품',
+      title: '양지사 2027 위클리 48 다이어리 (블랙)',
+      description: '2027년의 흐름을 차곡차곡 적어 두는 위클리 다이어리',
+      meta: '7,180원 · 상품평 221개 · 로켓배송',
+      priceLabel: '',
       imageUrl: '',
       ctaLabel: '쿠팡에서 보기',
-      url: ''
+      url: 'https://link.coupang.com/a/jJP5pqyss8?subid=webtool',
+      rel: 'noopener noreferrer sponsored',
+      disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
     },
 
     /* 만세력 기준 안내 */

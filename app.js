@@ -339,14 +339,18 @@
       box.hidden = false;
       box.dataset.slotState = 'active';
       box.innerHTML =
-        '<a class="coupang-card" href="' + esc(c.url) + '" target="_blank" rel="noopener sponsored">' +
-          (c.imageUrl ? '<img src="' + esc(c.imageUrl) + '" alt="" width="86" height="86" loading="lazy" style="float:right;border-radius:10px;margin-left:10px">' : '') +
-          '<span class="ad-badge">' + esc(c.badge || '쿠팡 파트너스') + '</span>' +
-          '<strong>' + esc(c.title || '') + '</strong>' +
-          '<span>' + esc(c.description || '') + '</span><br>' +
-          '<span class="c-cta">' + esc(c.ctaLabel || '쿠팡에서 보기') + ' →</span>' +
+        '<a class="coupang-card" href="' + esc(c.url) + '" target="_blank" rel="' + esc(c.rel || 'noopener noreferrer sponsored') + '">' +
+          '<span class="coupang-main">' +
+            (c.badge ? '<span class="ad-badge">' + esc(c.badge) + '</span>' : '') +
+            '<strong>' + esc(c.title || '') + '</strong>' +
+            (c.description ? '<span class="c-desc">' + esc(c.description || '') + '</span>' : '') +
+          '</span>' +
+          '<span class="coupang-side">' +
+            (c.meta ? '<span class="c-meta">' + esc(c.meta) + '</span>' : '') +
+            '<span class="c-cta">' + esc(c.ctaLabel || '쿠팡에서 보기') + ' →</span>' +
+          '</span>' +
         '</a>' +
-        '<p class="ad-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>';
+        '<p class="ad-disc">' + esc(c.disclosure || '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.') + '</p>';
     } else {
       box.hidden = true; box.dataset.slotState = 'hidden'; box.innerHTML = '';
     }
