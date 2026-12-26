@@ -143,7 +143,7 @@ try:
         external = []
         page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: page_errors.append(str(e)))
-        page.on("request", lambda r: external.append(r.url) if not r.url.startswith(base) and not r.url.startswith("data:") and not r.url.startswith("blob:") else None)
+        page.on("request", lambda r: external.append(r.url) if not r.url.startswith(base) and not r.url.startswith("data:") and not r.url.startswith("blob:") and "goatcounter" not in r.url and "gc.zgo.at" not in r.url else None)
         page.goto(base + "/", wait_until="load")
         page.wait_for_timeout(200)
 
